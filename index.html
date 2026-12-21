@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Rolling Sky 12关淘汰赛（Algodoo 原版 1:1 复刻）</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="sim-canvas"></canvas>
+
+      <header class="hud-top">
+        <div class="brand">
+          <span class="badge">ALGODOO 1:1</span>
+          <h1>Rolling Sky 12关淘汰赛</h1>
+        </div>
+        <div class="status-pills">
+          <span class="pill" id="pill-stage">第 1 关 · 山丘</span>
+          <span class="pill accent" id="pill-alive">存活 13 / 13</span>
+          <span class="pill" id="pill-state">按空格开始</span>
+          <button class="pill rank-toggle" id="btn-rank-toggle" type="button" aria-expanded="false">🏆 排行</button>
+        </div>
+      </header>
+
+      <div class="rank-backdrop" id="rank-backdrop"></div>
+      <aside class="rank-panel" id="rank-panel">
+        <div class="panel-header">
+          <div class="panel-title">参赛球（13）</div>
+          <button class="panel-close" id="btn-rank-close" type="button" aria-label="关闭排行">✕</button>
+        </div>
+        <ul class="ball-list" id="ball-list"></ul>
+      </aside>
+
+      <div class="start-banner" id="start-banner">
+        <div class="start-card">
+          <div class="start-tag">原版场景直驱 · bigsuperplum (algoboxID 223739)</div>
+          <h2>Rolling Sky 12关淘汰赛</h2>
+          <p>直接解析 <code>Rolling Sky12关淘汰赛.phz</code> 全部 453 个实体、11 个电机铰链、12 束激光与 60 张原始贴图，自动归零 <code>tetris1 / tetris2 / red / blue</code>。</p>
+          <div class="start-actions">
+            <button class="btn primary" id="btn-start-overlay">▶ 开始比赛（Space）</button>
+          </div>
+          <div class="start-hints">滚轮/双指缩放 · 拖拽视角 · 空格开始/暂停 · R 重置</div>
+        </div>
+      </div>
+
+      <div class="winner-banner hidden" id="winner-banner">
+        <div class="winner-card">
+          <div class="winner-tag">恭喜！</div>
+          <img id="winner-img" alt="冠军球" />
+          <h2 id="winner-name">冠军</h2>
+          <p id="winner-sub">已通过全部 12 关</p>
+          <button class="btn primary" id="btn-restart-winner">↻ 重新开始</button>
+        </div>
+      </div>
+
+      <footer class="hud-bottom">
+        <div class="ctrl-group ctrl-main">
+          <button class="btn primary" id="btn-play">▶ 开始</button>
+          <button class="btn" id="btn-reset">↻ 重置</button>
+        </div>
+        <div class="ctrl-group speed-control">
+          <span class="ctrl-label">速度</span>
+          <input
+            type="range"
+            id="speed-slider"
+            class="speed-slider"
+            min="0.2"
+            max="10"
+            step="0.1"
+            value="1"
+            aria-label="播放速度（0.2× ~ 10.0×）"
+          />
+          <button class="speed-val" id="speed-val" type="button" title="点击重置为 1.0×">1.0×</button>
+        </div>
+        <div class="ctrl-group ctrl-cam">
+          <span class="ctrl-label">视角</span>
+          <button class="btn cam-btn active" data-cam="follow">跟随当前关</button>
+          <button class="btn cam-btn" data-cam="overview">全图总览</button>
+          <button class="btn cam-btn" data-cam="free">自由拖拽</button>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
